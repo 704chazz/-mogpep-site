@@ -28,6 +28,8 @@ const PRODUCTS = {
 // Products that can't be bought right now. Keep in sync with STOCK in index.html.
 const OUT_OF_STOCK = new Set(['gt1500']);
 
+const JSON_HEADERS = { 'Content-Type': 'application/json' };
+
 exports.handler = async (event) => {
   if (event.httpMethod !== 'POST') {
     return { statusCode: 405, body: 'Method Not Allowed' };
@@ -40,28 +42,37 @@ exports.handler = async (event) => {
     };
   }
 
+  const bad = (msg) => ({ statusCode: 400, headers: JSON_HEADERS, body: JSON.stringify({ error: msg }) });
+
   let cart;
   try {
-    cart = JSON.parse(event.body).items;
+    const raw = event.isBase64Encoded ? Buffer.from(event.body || '', 'base64').toString('utf8') : event.body;
+    cart = JSON.parse(raw).items;
   } catch (e) {
-    return { statusCode: 400, body: JSON.stringify({ error: 'Invalid request body.' }) };
+    return bad('Invalid request body.');
   }
 
-  if (!Array.isArray(cart) || cart.length === 0) {
-    return { statusCode: 400, body: JSON.stringify({ error: 'Cart is empty.' }) };
+  if (!Array.isArray(cart) || cart.length === 0) return bad('Cart is empty.');
+  if (cart.length > 20) return bad('Too many items in cart.');
+
+  // Merge duplicate lines and validate everything before talking to Stripe.
+  const merged = new Map();
+  for (const item of cart) {
+    if (!item || typeof item.id !== 'string' || !Object.prototype.hasOwnProperty.call(PRODUCTS, item.id)) {
+      return bad('Your cart contains a product that is no longer available. Please remove it and try again.');
+    }
+    if (OUT_OF_STOCK.has(item.id)) {
+      return bad(`${PRODUCTS[item.id].name} is out of stock. Please remove it from your cart.`);
+    }
+    const q = Number(item.quantity);
+    if (!Number.isInteger(q) || q < 1 || q > 99) return bad('Invalid quantity.');
+    merged.set(item.id, Math.min(99, (merged.get(item.id) || 0) + q));
   }
 
   const line_items = [];
   let totalQty = 0;
-  for (const item of cart) {
-    const product = PRODUCTS[item.id];
-    if (!product) {
-      return { statusCode: 400, body: JSON.stringify({ error: `Unknown product: ${item.id}` }) };
-    }
-    if (OUT_OF_STOCK.has(item.id)) {
-      return { statusCode: 400, body: JSON.stringify({ error: `${product.name} is out of stock. Please remove it from your cart.` }) };
-    }
-    const quantity = Math.max(1, Math.min(99, parseInt(item.quantity, 10) || 1));
+  for (const [id, quantity] of merged) {
+    const product = PRODUCTS[id];
     totalQty += quantity;
     line_items.push({
       price_data: {
@@ -92,7 +103,7 @@ exports.handler = async (event) => {
     const session = await stripe.checkout.sessions.create({
       mode: 'payment',
       line_items,
-      success_url: `${SITE_URL}/?checkout=success`,
+      success_url: `${SITE_URL}/?checkout=success&session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${SITE_URL}/?checkout=cancelled`,
       shipping_address_collection: { allowed_countries: ['AU'] },
       shipping_options,

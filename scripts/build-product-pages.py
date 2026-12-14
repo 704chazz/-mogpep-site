@@ -48,6 +48,7 @@ const overlay = { innerHTML: '', classList: { add() {} }, scrollTop: 0 };
 const document = { getElementById: () => overlay, body: { style: {} } };
 const history = { pushState() {} };
 const PDP_H = 'h1';
+function routeOpen() {}
 let pdpQty = 1;
 %s
 const out = {};
@@ -69,6 +70,19 @@ start, end = src.index("<!-- HERO -->"), src.index('<div class="disclaimer">')
 shell = src[:start] + src[end:]
 
 
+def cut(html, start_marker, end_marker, placeholder):
+    a, b = html.index(start_marker), html.index(end_marker)
+    return html[:a] + placeholder + "\n\n" + html[b:]
+
+
+FAQ_EMPTY = '<div class="faq-overlay" id="faqOverlay"></div>'
+LEGAL_EMPTY = '<div class="legal-overlay" id="legalOverlay"></div>'
+LEGAL_END = "<script>\n/* Keyboard Enter/Space"
+no_faq = lambda h: cut(h, "<!-- FAQ PAGE -->", "<!-- AGE GATE -->", FAQ_EMPTY)
+no_legal = lambda h: cut(h, "<!-- LEGAL DISCLAIMER PAGE -->", LEGAL_END, LEGAL_EMPTY)
+product_shell = no_legal(no_faq(shell))
+
+
 def set_meta(html, pattern, value):
     new, n = re.subn(pattern, lambda m: m.group(1) + escape(value, quote=True) + m.group(2), html, count=1)
     if n != 1:
@@ -80,14 +94,17 @@ sitemap_urls = [SITE]
 for pid, r in rendered.items():
     p, slug = r["product"], r["slug"]
     url = f"{SITE}{slug}/"
-    name = f"{p['name']} {p['dose']}" if p["dose"] not in p["name"] else p["name"]
-    title = f"{name} Research Peptide Australia | {p['sub']} | Mogpep"
-    desc = (f"{p['name']} {p['dose']} ({p['sub']}) lyophilised research peptide, ${p['price']:g} AUD. "
-            f"≥99% purity, CoA with every order, dispatched from Australia within 48h. Research use only.")
+    seo = p.get("seoName") or p["name"]
+    out = r.get("stock") == "out"
+    title = f"Buy {seo} {p['dose']} Australia | Mogpep"
+    if p["sub"].lower() not in seo.lower() and len(f"Buy {seo} {p['dose']} Australia | {p['sub']} | Mogpep") <= 60:
+        title = f"Buy {seo} {p['dose']} Australia | {p['sub']} | Mogpep"
+    desc = (f"{seo} {p['dose']} research peptide, ${p['price']:g} AUD. ≥99% purity, CoA included, "
+            + ("currently out of stock. " if out else "express post Australia-wide. ") + "Research use only.")
     img = SITE + (r["img"] or "images/logo.png").lstrip("/")
 
-    page = shell
-    page = page.replace("<head>", f'<head>\n<base href="/">\n<script>window.MOGPEP_PAGE = {json.dumps(pid)};</script>', 1)
+    page = product_shell
+    page = page.replace("<head>", f'<head>\n<base href="/">\n<script>window.MOGPEP_PAGE = {json.dumps(pid)};</script>\n<style>.pdp-overlay.open{{animation:none}}</style>', 1)
     page = re.sub(r"<title>[^<]*</title>", f"<title>{escape(title)}</title>", page, count=1)
     page = set_meta(page, r'(<meta name="description" content=")[^"]*(">)', desc)
     page = set_meta(page, r'(<link rel="canonical" href=")[^"]*(">)', url)
@@ -97,10 +114,11 @@ for pid, r in rendered.items():
     page = set_meta(page, r'(<meta property="og:image" content=")[^"]*(">)', img)
     page = set_meta(page, r'(<meta name="twitter:title" content=")[^"]*(">)', title)
     page = set_meta(page, r'(<meta name="twitter:image" content=")[^"]*(">)', img)
-    page = re.sub(r'<meta property="og:type" content="[^"]*">', '<meta property="og:type" content="product">', page, count=1)
+    page = set_meta(page, r'(<meta name="twitter:description" content=")[^"]*(">)', desc)
+    page = re.sub(r'<meta property="og:type" content="[^"]*">', f'<meta property="og:type" content="product">\n  <meta property="product:price:amount" content="{p["price"]:g}">\n  <meta property="product:price:currency" content="AUD">', page, count=1)
 
     ld = {"@context": "https://schema.org", "@graph": [
-        {"@type": "Product", "@id": url + "#product", "name": f"{p['name']} {p['dose']}", "sku": pid,
+        {"@type": "Product", "@id": url + "#product", "name": f"{seo} {p['dose']}", "sku": pid,
          "description": p["description"], "image": img, "brand": {"@type": "Brand", "name": "Mogpep"},
          "offers": {"@type": "Offer", "url": url, "priceCurrency": "AUD", "price": p["price"],
                     "availability": "https://schema.org/" + ("OutOfStock" if r.get("stock") == "out" else "InStock"),
@@ -108,8 +126,7 @@ for pid, r in rendered.items():
                     "shippingDetails": SHIPPING, "hasMerchantReturnPolicy": RETURNS}},
         {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE},
-            {"@type": "ListItem", "position": 2, "name": "Research Peptides", "item": SITE + "#products"},
-            {"@type": "ListItem", "position": 3, "name": p["name"], "item": url}]}]}
+            {"@type": "ListItem", "position": 2, "name": seo, "item": url}]}]}
     page, n = re.subn(r'<script type="application/ld\+json">.*?</script>',
                       lambda m: '<script type="application/ld+json">\n' + json.dumps(ld, indent=2, ensure_ascii=False) + "\n</script>",
                       page, count=1, flags=re.S)
@@ -118,7 +135,7 @@ for pid, r in rendered.items():
 
     page = page.replace('<div class="pdp-overlay" id="pdpOverlay"></div>',
                         f'<div class="pdp-overlay open" id="pdpOverlay">{r["html"]}</div>', 1)
-    page = page.replace("</body>", f"<script>document.addEventListener('DOMContentLoaded', function () {{ openProduct({json.dumps(pid)}); }});</script>\n</body>", 1)
+    page = page.replace("</body>", "<script>document.addEventListener('DOMContentLoaded', function () { document.body.style.overflow = 'hidden'; });</script>\n</body>", 1)
 
     os.makedirs(os.path.join(ROOT, slug), exist_ok=True)
     with open(os.path.join(ROOT, slug, "index.html"), "w", encoding="utf-8", newline="") as f:
@@ -154,7 +171,9 @@ STATIC_PAGES = [
 ]
 for sp in STATIC_PAGES:
     url = f"{SITE}{sp['key']}/"
-    page = shell.replace("<head>", f'<head>\n<base href="/">\n<script>window.MOGPEP_PAGE = {json.dumps(sp["key"])};</script>', 1)
+    page = (no_legal(shell) if sp["key"] == "faq" else no_faq(shell))
+    page = page.replace("<head>", f'<head>\n<base href="/">\n<script>window.MOGPEP_PAGE = {json.dumps(sp["key"])};</script>', 1)
+    page = set_meta(page, r'(<meta name="twitter:description" content=")[^"]*(">)', sp["desc"])
     page = re.sub(r"<title>[^<]*</title>", f"<title>{escape(sp['title'])}</title>", page, count=1)
     page = set_meta(page, r'(<meta name="description" content=")[^"]*(">)', sp["desc"])
     page = set_meta(page, r'(<link rel="canonical" href=")[^"]*(">)', url)
