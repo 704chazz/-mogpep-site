@@ -1356,6 +1356,23 @@ html{overflow-x:clip}
   .why-grid{grid-template-columns:1fr;gap:3rem;margin-top:2.25rem}
   .why-row{grid-template-columns:1fr;gap:0.35rem}
 }
+/* ── UPGRADE: request tile, footer product links, form status ── */
+.pcard-request{background:var(--cream);display:flex;flex-direction:column;justify-content:center;gap:0.9rem;padding:2rem 1.75rem;text-decoration:none;transition:background 0.3s}
+.pcard-request:hover{background:var(--cream2)}
+.pr-title{font-family:var(--ff-serif);font-size:1.7rem;font-weight:300;line-height:1.15;color:var(--ink)}
+.pr-body{font-size:0.9rem;line-height:1.7;color:var(--text-mid)}
+.pr-cta{font-family:var(--ff-mono);font-size:0.75rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold)}
+.f-products{background:var(--white);border-top:1px solid var(--border-soft);padding:2rem 5rem 0}
+.f-products-title{font-family:var(--ff-mono);font-size:0.75rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-muted);margin-bottom:0.75rem}
+.f-products ul{list-style:none;display:flex;flex-wrap:wrap;gap:0.4rem 1.75rem}
+.f-products a{font-size:0.88rem;color:var(--text-mid);text-decoration:none;transition:color 0.3s}
+.f-products a:hover{color:var(--gold)}
+.f-products + footer{border-top:none}
+.form-status{margin-top:0.9rem;font-size:0.88rem;color:var(--text-mid);min-height:1.4em}
+.form-status a{color:var(--gold)}
+.fsub[disabled]{opacity:0.6;cursor:wait}
+.faq-hero-title,.legal-hero-title{line-height:1.08}
+@media(max-width:900px){.f-products{padding:1.75rem 1.25rem 0}.pcard-request{padding:1.5rem 1rem}.pr-title{font-size:1.3rem}}
 </style>
 <script>
 document.addEventListener('DOMContentLoaded',function(){var n=document.getElementById('cnt-products');if(n){n.textContent=document.querySelectorAll('#products .pcard').length;}});
@@ -1385,7 +1402,7 @@ document.addEventListener('DOMContentLoaded',function(){var n=document.getElemen
 
 <nav>
   <a href="#" class="nav-logo">
-    <img src="/images/logo.png" alt="Mogpep logo" style="width:38px;height:38px;object-fit:contain">
+    <img width="302" height="302" src="/images/logo.png" alt="Mogpep logo" style="width:38px;height:38px;object-fit:contain">
     <span class="nav-logo-text">Mogpep</span>
   </a>
   <ul class="nav-links">
@@ -1393,7 +1410,7 @@ document.addEventListener('DOMContentLoaded',function(){var n=document.getElemen
     <li><a href="#products">Products</a></li>
     <li><a href="#quality">Quality</a></li>
     <li><a href="#contact">Contact</a></li>
-    <li><a href="#" onclick="openFAQ();return false">FAQ</a></li>
+    <li><a href="/faq/" onclick="openFAQ();return false">FAQ</a></li>
   </ul>
   <div style="display:flex;align-items:center;gap:1.25rem">
     <button class="cart-btn" id="cartBtn" onclick="openCart()" aria-label="Open cart">
@@ -1415,17 +1432,20 @@ document.addEventListener('DOMContentLoaded',function(){var n=document.getElemen
   <strong style="color:var(--text-mid)">Legal Disclaimer.</strong> Mogpep Research Solutions hereby states that all products listed on this website are supplied exclusively for in-vitro scientific research and laboratory use only. These products are not therapeutic goods and have not been evaluated, registered, or approved by the Therapeutic Goods Administration (TGA) or any other regulatory authority. They are not intended for, and must not be used for, human or veterinary consumption, clinical application, diagnostic procedures, or any purpose outside of a controlled laboratory environment. These products do not constitute drugs, medicinal products, food supplements, or cosmetics. Purchase and use of these products is restricted to persons aged 18 years or older who are qualified researchers acting within the scope of legitimate scientific inquiry. Mogpep Research Solutions accepts no liability for misuse or use inconsistent with these terms. <a href="#" onclick="openLegal();return false" style="color:var(--gold);text-decoration:underline">Read full disclaimer →</a>
 </div>
 
+<div class="f-products">
+  <p class="f-products-title">Research peptides</p>
+  <ul><li><a href="/ghk-cu/">GHK-Cu</a></li><li><a href="/gt1500/">GT1500 Glutathione</a></li><li><a href="/cjc-1295/">CJC-1295</a></li><li><a href="/ipamorelin/">Ipamorelin</a></li><li><a href="/bb10-bpc-157-tb-500/">BB10 (BPC-157 + TB-500)</a></li><li><a href="/retatrutide/">Retatrutide</a></li><li><a href="/melanotan-2-mt2/">Melanotan 2 (MT2)</a></li><li><a href="/klow80/">KLOW80</a></li><li><a href="/mots-c/">MOTS-c</a></li><li><a href="/tesamorelin/">Tesamorelin</a></li><li><a href="/semax/">Semax</a></li></ul>
+</div>
 <footer>
   <div class="f-logo">
-    <img src="/images/logo.png" alt="Mogpep logo" style="width:28px;height:28px;object-fit:contain">
+    <img width="302" height="302" src="/images/logo.png" alt="Mogpep logo" style="width:28px;height:28px;object-fit:contain">
     <span class="f-logo-text">Mogpep</span>
   </div>
   <ul class="f-links">
     <li><a href="#home">Home</a></li><li><a href="#products">Products</a></li>
     <li><a href="#quality">Quality</a></li><li><a href="#contact">Contact</a></li>
-    <li><a href="#" onclick="openFAQ();return false">FAQ</a></li>
-    <li><a href="#" onclick="openFAQ();return false">FAQ</a></li>
-    <li><a href="#">Privacy</a></li><li><a href="#">Terms</a></li>
+    <li><a href="/faq/" onclick="openFAQ();return false">FAQ</a></li>
+    <li><a href="/legal/" onclick="openLegal();return false">Legal</a></li>
   </ul>
   <p class="f-copy">© 2026 Mogpep Research Solutions. All rights reserved.</p>
 </footer>
@@ -1540,6 +1560,10 @@ function renderCart() {
   countEl.style.display = totalQty > 0 ? 'flex' : 'none';
   totalEl.textContent = '$' + fmtPrice(totalPrice);
   footerEl.style.display = cart.length > 0 ? 'block' : 'none';
+  const nudgeEl = document.getElementById('shippingNudge');
+  if (nudgeEl) nudgeEl.textContent = totalQty >= 2
+    ? '✓ Free express shipping unlocked'
+    : 'Add 1 more vial for free express shipping (saves $15)';
   emptyEl.style.display = cart.length === 0 ? 'flex' : 'none';
 
   itemsEl.querySelectorAll('.cart-item').forEach(el => el.remove());
@@ -1638,11 +1662,21 @@ function toggleQF(el){
   document.querySelectorAll('.qf').forEach(f=>{f.classList.remove('open');f.querySelector('.qf-arrow').textContent='+'});
   if(!open){el.classList.add('open');el.querySelector('.qf-arrow').textContent='×'}
 }
-function handleSubmit(e){
+async function handleSubmit(e){
   e.preventDefault();
-  const btn=e.target.querySelector('.fsub');
-  btn.textContent='Message Sent ✓';btn.style.background='#3d6b4f';btn.style.color='#fff';
-  setTimeout(()=>{btn.textContent='Send Message →';btn.style.background='';btn.style.color='';e.target.reset()},3000);
+  const form=e.target, btn=form.querySelector('.fsub'), status=document.getElementById('formStatus');
+  btn.disabled=true; btn.textContent='Sending…'; status.textContent='';
+  try{
+    const res=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(form)).toString()});
+    if(!res.ok) throw new Error('HTTP '+res.status);
+    form.reset(); btn.textContent='Message Sent ✓';
+    status.textContent="Thanks. We'll reply within 24 hours.";
+    setTimeout(()=>{btn.textContent='Send Message →';btn.disabled=false},4000);
+  }catch(err){
+    console.error('Mogpep: contact form failed:',err);
+    btn.textContent='Send Message →'; btn.disabled=false;
+    status.innerHTML='Your message could not be sent. Please email <a href="mailto:research@mogpep.com">research@mogpep.com</a> instead.';
+  }
 }
 const obs=new IntersectionObserver(entries=>{
   entries.forEach(e=>{if(e.isIntersecting){e.target.style.opacity='1';e.target.style.transform='translateY(0)'}});
@@ -2065,12 +2099,6 @@ const PRODUCT_SLUGS = {"ghkcu": "ghk-cu", "gt1500": "gt1500", "cjc1295": "cjc-12
 const PDP_H = window.MOGPEP_PAGE ? 'h1' : 'h2';
 function productUrl(id) { return '/' + PRODUCT_SLUGS[id] + '/'; }
 function goProduct(id) { if (window.MOGPEP_PAGE) { location.href = productUrl(id); } else { openProduct(id); } }
-window.addEventListener('popstate', function () {
-  if (!window.MOGPEP_PAGE && location.pathname === '/') {
-    document.getElementById('pdpOverlay').classList.remove('open');
-    document.body.style.overflow = '';
-  }
-});
 let pdpQty = 1;
 
 function openProduct(id) {
@@ -2214,7 +2242,7 @@ function openProduct(id) {
   overlay.scrollTop = 0;
   document.body.style.overflow = 'hidden';
   // Real product URL so links are shareable and match the static product pages
-  if (!window.MOGPEP_PAGE) history.pushState({ pdp: id }, '', productUrl(id));
+  if (!window.MOGPEP_PAGE && !window.__routing) history.pushState({ pdp: id }, '', productUrl(id));
 }
 
 function closeProduct() {
@@ -2263,14 +2291,16 @@ function closeMobileMenu() {
 
 // ── FAQ ──
 function openFAQ() {
+  if (window.MOGPEP_PAGE && window.MOGPEP_PAGE !== 'faq') { location.href = '/faq/'; return; }
   document.getElementById('faqOverlay').classList.add('open');
   document.body.style.overflow = 'hidden';
-  history.pushState({faq:true}, '', '#faq');
+  if (!window.MOGPEP_PAGE && !window.__routing) history.pushState({faq:true}, '', '/faq/');
 }
 function closeFAQ() {
+  if (window.MOGPEP_PAGE) { location.href = '/'; return; }
   document.getElementById('faqOverlay').classList.remove('open');
   document.body.style.overflow = '';
-  history.pushState(null, '', window.location.pathname);
+  history.pushState(null, '', '/');
 }
 function toggleFAQ(header) {
   const item = header.parentElement;
@@ -2287,18 +2317,21 @@ function toggleFAQ(header) {
 
 // ── LEGAL ──
 function openLegal() {
+  if (window.MOGPEP_PAGE && window.MOGPEP_PAGE !== 'legal') { location.href = '/legal/'; return; }
   document.getElementById('legalOverlay').classList.add('open');
   document.body.style.overflow = 'hidden';
-  history.pushState({legal:true}, '', '#legal');
+  if (!window.MOGPEP_PAGE && !window.__routing) history.pushState({legal:true}, '', '/legal/');
 }
 function closeLegal() {
+  if (window.MOGPEP_PAGE) { location.href = '/'; return; }
   document.getElementById('legalOverlay').classList.remove('open');
   document.body.style.overflow = '';
-  history.pushState(null, '', window.location.pathname);
+  history.pushState(null, '', '/');
 }
 
 // ── AGE GATE ──
 function confirmAge() {
+  try { localStorage.setItem('mogpep_age_confirmed', String(Date.now())); } catch (e) {}
   sessionStorage.setItem('mogpep_age_confirmed', '1');
   document.getElementById('ageGate').classList.remove('show');
   document.body.style.overflow = '';
@@ -2307,18 +2340,39 @@ function declineAge() {
   window.location.href = 'https://www.google.com';
 }
 
-// ── HASH ROUTING ──
-window.addEventListener('popstate', (e) => {
-  if (!e.state) {
-    closeFAQ();
-    closeLegal();
-    closeProduct();
-  }
+// ── ROUTING (back / forward) ──
+window.addEventListener('popstate', () => {
+  if (window.MOGPEP_PAGE) return;
+  ['pdpOverlay', 'faqOverlay', 'legalOverlay'].forEach(id => document.getElementById(id).classList.remove('open'));
+  document.body.style.overflow = '';
+  const path = location.pathname;
+  window.__routing = true;
+  try {
+    if (path === '/faq/') openFAQ();
+    else if (path === '/legal/') openLegal();
+    else {
+      const id = Object.keys(PRODUCT_SLUGS).find(k => productUrl(k) === path);
+      if (id) openProduct(id);
+    }
+  } finally { window.__routing = false; }
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape') return;
+  const open = id => document.getElementById(id)?.classList.contains('open');
+  if (open('cartDrawer')) closeCart();
+  else if (open('mobileMenu')) closeMobileMenu();
+  else if (window.MOGPEP_PAGE) return;
+  else if (open('pdpOverlay')) closeProduct();
+  else if (open('faqOverlay')) closeFAQ();
+  else if (open('legalOverlay')) closeLegal();
 });
 
 window.addEventListener('DOMContentLoaded', () => {
   // Age gate
-  if (!sessionStorage.getItem('mogpep_age_confirmed')) {
+  let ageOk = !!sessionStorage.getItem('mogpep_age_confirmed');
+  try { ageOk = ageOk || (Date.now() - Number(localStorage.getItem('mogpep_age_confirmed') || 0)) < 30 * 864e5; } catch (e) {}
+  if (!ageOk) {
     document.getElementById('ageGate').classList.add('show');
     document.body.style.overflow = 'hidden';
   }
@@ -2338,7 +2392,7 @@ window.addEventListener('DOMContentLoaded', () => {
     <a href="#about" class="mobile-menu-link" onclick="closeMobileMenu()">About <span>→</span></a>
     <a href="#products" class="mobile-menu-link" onclick="closeMobileMenu()">Products <span>→</span></a>
     <a href="#quality" class="mobile-menu-link" onclick="closeMobileMenu()">Quality <span>→</span></a>
-    <a href="#" class="mobile-menu-link" onclick="closeMobileMenu();openFAQ()">Shipping & FAQ <span>→</span></a>
+    <a href="/faq/" class="mobile-menu-link" onclick="closeMobileMenu();openFAQ();return false">Shipping & FAQ <span>→</span></a>
     <a href="#contact" class="mobile-menu-link" onclick="closeMobileMenu()">Contact <span>→</span></a>
   </div>
   <div class="mobile-shipping-info">

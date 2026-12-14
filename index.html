@@ -1822,115 +1822,6 @@ html{overflow-x:clip}
                     "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted"
                 }
             }
-        },
-        {
-            "@type": "FAQPage",
-            "mainEntity": [
-                {
-                    "@type": "Question",
-                    "name": "How long does delivery take to my state?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "All orders are shipped via Australia Post Express or equivalent express courier. NSW, VIC, and ACT typically arrive next business day. QLD and SA typically arrive within 1-2 business days. WA, NT, and TAS typically arrive within 2-3 business days. Orders placed before 12pm AEST on business days are typically dispatched same day."
-                    }
-                },
-                {
-                    "@type": "Question",
-                    "name": "How much does shipping cost?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "Orders of 2 or more vials qualify for free express shipping Australia-wide. Single vial orders are charged a flat rate express shipping fee at checkout. We do not offer standard (non-express) shipping — all orders are sent express to maintain product integrity."
-                    }
-                },
-                {
-                    "@type": "Question",
-                    "name": "Do you ship internationally?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "No, Mogpep currently ships within Australia only. We do not accept international orders at this time."
-                    }
-                },
-                {
-                    "@type": "Question",
-                    "name": "Will I receive tracking for my order?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "Yes, all orders are sent with full tracking. You will receive a tracking number via email once your order has been dispatched."
-                    }
-                },
-                {
-                    "@type": "Question",
-                    "name": "What happens if I'm not home for delivery?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "If you are not available at the time of delivery, the courier will leave a card and the parcel will be taken to your nearest collection point or post office."
-                    }
-                },
-                {
-                    "@type": "Question",
-                    "name": "How do I place an order?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "Browse our product catalogue, add the compounds you need to your cart, and proceed to checkout. Payment is processed securely through Stripe."
-                    }
-                },
-                {
-                    "@type": "Question",
-                    "name": "What payment methods do you accept?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "We accept all major credit and debit cards through our secure Stripe checkout."
-                    }
-                },
-                {
-                    "@type": "Question",
-                    "name": "Can I get a bulk or wholesale discount?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "Yes, we offer pricing for bulk and wholesale orders. Contact us with the compounds and quantities you require for a custom quote within 24 hours."
-                    }
-                },
-                {
-                    "@type": "Question",
-                    "name": "How do I verify the purity of my order?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "Every Mogpep order includes a Certificate of Analysis (CoA) from an independent, accredited third-party laboratory, confirming purity via RP-HPLC and identity via mass spectrometry."
-                    }
-                },
-                {
-                    "@type": "Question",
-                    "name": "How should I store my peptides?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "Lyophilized (unreconstituted) peptides should be stored at -20°C in a sealed container, protected from light and moisture, and are stable for up to 24 months when stored correctly. After reconstitution, store at 2-8°C and use within 28 days. Do not refreeze after reconstitution."
-                    }
-                },
-                {
-                    "@type": "Question",
-                    "name": "How do I reconstitute a lyophilized peptide?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "Use bacteriostatic water or sterile water for injection. Add the solvent slowly down the inside wall of the vial rather than directly onto the powder, then gently swirl until fully dissolved. Always perform reconstitution under sterile conditions using appropriate lab technique."
-                    }
-                },
-                {
-                    "@type": "Question",
-                    "name": "Are these products for human use?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "No. All Mogpep products are strictly for in vitro laboratory research use only. They are not intended for human or veterinary consumption, clinical use, or any application outside a controlled research environment, and are not TGA-approved therapeutic goods."
-                    }
-                },
-                {
-                    "@type": "Question",
-                    "name": "Can I return my order?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "Because these are sealed research products, we can't accept returns or exchanges for change of mind. If your order arrives damaged or you receive the wrong item, email research@mogpep.com within 7 days of delivery with your order number and a photo, and we'll replace or refund it."
-                    }
-                }
-            ]
         }
     ]
 }
@@ -1992,6 +1883,23 @@ html{overflow-x:clip}
   .why-grid{grid-template-columns:1fr;gap:3rem;margin-top:2.25rem}
   .why-row{grid-template-columns:1fr;gap:0.35rem}
 }
+/* ── UPGRADE: request tile, footer product links, form status ── */
+.pcard-request{background:var(--cream);display:flex;flex-direction:column;justify-content:center;gap:0.9rem;padding:2rem 1.75rem;text-decoration:none;transition:background 0.3s}
+.pcard-request:hover{background:var(--cream2)}
+.pr-title{font-family:var(--ff-serif);font-size:1.7rem;font-weight:300;line-height:1.15;color:var(--ink)}
+.pr-body{font-size:0.9rem;line-height:1.7;color:var(--text-mid)}
+.pr-cta{font-family:var(--ff-mono);font-size:0.75rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold)}
+.f-products{background:var(--white);border-top:1px solid var(--border-soft);padding:2rem 5rem 0}
+.f-products-title{font-family:var(--ff-mono);font-size:0.75rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-muted);margin-bottom:0.75rem}
+.f-products ul{list-style:none;display:flex;flex-wrap:wrap;gap:0.4rem 1.75rem}
+.f-products a{font-size:0.88rem;color:var(--text-mid);text-decoration:none;transition:color 0.3s}
+.f-products a:hover{color:var(--gold)}
+.f-products + footer{border-top:none}
+.form-status{margin-top:0.9rem;font-size:0.88rem;color:var(--text-mid);min-height:1.4em}
+.form-status a{color:var(--gold)}
+.fsub[disabled]{opacity:0.6;cursor:wait}
+.faq-hero-title,.legal-hero-title{line-height:1.08}
+@media(max-width:900px){.f-products{padding:1.75rem 1.25rem 0}.pcard-request{padding:1.5rem 1rem}.pr-title{font-size:1.3rem}}
 </style>
 <script>
 document.addEventListener('DOMContentLoaded',function(){var n=document.getElementById('cnt-products');if(n){n.textContent=document.querySelectorAll('#products .pcard').length;}});
@@ -2021,7 +1929,7 @@ document.addEventListener('DOMContentLoaded',function(){var n=document.getElemen
 
 <nav>
   <a href="#" class="nav-logo">
-    <img src="/images/logo.png" alt="Mogpep logo" style="width:38px;height:38px;object-fit:contain">
+    <img width="302" height="302" src="/images/logo.png" alt="Mogpep logo" style="width:38px;height:38px;object-fit:contain">
     <span class="nav-logo-text">Mogpep</span>
   </a>
   <ul class="nav-links">
@@ -2029,7 +1937,7 @@ document.addEventListener('DOMContentLoaded',function(){var n=document.getElemen
     <li><a href="#products">Products</a></li>
     <li><a href="#quality">Quality</a></li>
     <li><a href="#contact">Contact</a></li>
-    <li><a href="#" onclick="openFAQ();return false">FAQ</a></li>
+    <li><a href="/faq/" onclick="openFAQ();return false">FAQ</a></li>
   </ul>
   <div style="display:flex;align-items:center;gap:1.25rem">
     <button class="cart-btn" id="cartBtn" onclick="openCart()" aria-label="Open cart">
@@ -2059,7 +1967,7 @@ document.addEventListener('DOMContentLoaded',function(){var n=document.getElemen
     </div>
   </div>
   <figure class="hero-figure au d2">
-    <img src="/images/hero-lineup.jpg" alt="The Mogpep range of research peptide vials, including Retatrutide, KLOW80, CJC-1295, GHK-Cu, Ipamorelin, GT1500, MT2, BB10, Semax, MOTS-c and Tesamorelin" width="1060" height="860" fetchpriority="high">
+    <picture><source srcset="/images/hero-lineup.webp" type="image/webp"><img src="/images/hero-lineup.jpg" alt="The Mogpep range of research peptide vials, including Retatrutide, KLOW80, CJC-1295, GHK-Cu, Ipamorelin, GT1500, MT2, BB10, Semax, MOTS-c and Tesamorelin" width="1060" height="860" fetchpriority="high"></picture>
   </figure>
 </section>
 
@@ -2120,7 +2028,7 @@ document.addEventListener('DOMContentLoaded',function(){var n=document.getElemen
   <div class="products-grid">
 
     <div class="pcard" onclick="openProduct('ghkcu')" style="cursor:pointer">
-      <div class="pcard-img"><img loading="lazy" decoding="async" src="/images/ghkcu.jpg" alt="GHK-CU"></div>
+      <div class="pcard-img"><img width="864" height="1152" loading="lazy" decoding="async" src="/images/ghkcu.jpg" alt="GHK-CU"></div>
       <div class="pcard-accent acc-copper"></div>
       <div class="pcard-body">
         <p class="pcard-seq">03 — MP-2405-GHKCU</p>
@@ -2142,7 +2050,7 @@ document.addEventListener('DOMContentLoaded',function(){var n=document.getElemen
     </div>
 
     <div class="pcard out-of-stock" onclick="openProduct('gt1500')" style="cursor:pointer">
-      <div class="pcard-img"><img loading="lazy" decoding="async" src="/images/gt1500.jpg" alt="GT1500" style="width:100%;height:100%;object-fit:cover;object-position:center 8%;display:block;transition:transform 0.55s ease"></div>
+      <div class="pcard-img"><img width="864" height="1152" loading="lazy" decoding="async" src="/images/gt1500.jpg" alt="GT1500" style="width:100%;height:100%;object-fit:cover;object-position:center 8%;display:block;transition:transform 0.55s ease"></div>
       <div class="pcard-accent acc-black"></div>
       <div class="pcard-body">
         <p class="pcard-seq">04 — MP-2405-GT1500</p>
@@ -2166,7 +2074,7 @@ document.addEventListener('DOMContentLoaded',function(){var n=document.getElemen
 
 
     <div class="pcard" onclick="openProduct('cjc1295')" style="cursor:pointer">
-      <div class="pcard-img"><img loading="lazy" decoding="async" src="/images/cjc1295.jpg" alt="CJC-1295" style="width:100%;height:100%;object-fit:cover;object-position:center 8%;display:block;transition:transform 0.55s ease"></div>
+      <div class="pcard-img"><img width="864" height="1152" loading="lazy" decoding="async" src="/images/cjc1295.jpg" alt="CJC-1295" style="width:100%;height:100%;object-fit:cover;object-position:center 8%;display:block;transition:transform 0.55s ease"></div>
       <div class="pcard-accent" style="background:#3B7A57;height:2px"></div>
       <div class="pcard-body">
         <div class="pcard-badge badge-new">New</div>
@@ -2189,7 +2097,7 @@ document.addEventListener('DOMContentLoaded',function(){var n=document.getElemen
     </div>
 
     <div class="pcard">
-      <div class="pcard-img"><img loading="lazy" decoding="async" src="/images/ipamorelin.jpg" alt="Ipamorelin" style="width:100%;height:100%;object-fit:cover;object-position:center 8%;display:block;transition:transform 0.55s ease"></div>
+      <div class="pcard-img"><img width="864" height="1152" loading="lazy" decoding="async" src="/images/ipamorelin.jpg" alt="Ipamorelin" style="width:100%;height:100%;object-fit:cover;object-position:center 8%;display:block;transition:transform 0.55s ease"></div>
       <div class="pcard-accent" style="background:#6B3FAA;height:2px"></div>
       <div class="pcard-body">
         <div class="pcard-badge badge-new">New</div>
@@ -2212,7 +2120,7 @@ document.addEventListener('DOMContentLoaded',function(){var n=document.getElemen
     </div>
 
     <div class="pcard">
-      <div class="pcard-img"><img loading="lazy" decoding="async" src="/images/retatrutide.jpg" alt="Retatrutide" style="width:100%;height:100%;object-fit:cover;object-position:center 8%;display:block;transition:transform 0.55s ease"></div>
+      <div class="pcard-img"><img width="864" height="1152" loading="lazy" decoding="async" src="/images/retatrutide.jpg" alt="Retatrutide" style="width:100%;height:100%;object-fit:cover;object-position:center 8%;display:block;transition:transform 0.55s ease"></div>
       <div class="pcard-accent" style="background:#1A56C4;height:2px"></div>
       <div class="pcard-body">
         <div class="pcard-badge badge-new">New</div>
@@ -2235,7 +2143,7 @@ document.addEventListener('DOMContentLoaded',function(){var n=document.getElemen
     </div>
 
     <div class="pcard" onclick="openProduct('bb10')" style="cursor:pointer">
-      <div class="pcard-img"><img loading="lazy" decoding="async" src="/images/bb10.jpg" alt="BB10" style="width:100%;height:100%;object-fit:cover;object-position:center 8%;display:block;transition:transform 0.55s ease"></div>
+      <div class="pcard-img"><img width="864" height="1152" loading="lazy" decoding="async" src="/images/bb10.jpg" alt="BB10" style="width:100%;height:100%;object-fit:cover;object-position:center 8%;display:block;transition:transform 0.55s ease"></div>
       <div class="pcard-accent" style="background:#1E9E85;height:2px"></div>
       <div class="pcard-badge badge-new" style="position:absolute;top:0.75rem;left:0.75rem;font-family:var(--ff-mono);font-size:0.75rem;letter-spacing:0.12em;text-transform:uppercase;padding:0.25rem 0.6rem;z-index:2;background:var(--gold);color:var(--white)">Bundle</div>
       <div class="pcard-body">
@@ -2258,7 +2166,7 @@ document.addEventListener('DOMContentLoaded',function(){var n=document.getElemen
     </div>
 
     <div class="pcard" onclick="openProduct('mt2')" style="cursor:pointer;position:relative">
-      <div class="pcard-img"><img loading="lazy" decoding="async" src="/images/mt2.jpg" alt="MT2 Melanotan 2" style="width:100%;height:100%;object-fit:cover;object-position:center 8%;display:block;transition:transform 0.55s ease"></div>
+      <div class="pcard-img"><img width="864" height="1152" loading="lazy" decoding="async" src="/images/mt2.jpg" alt="MT2 Melanotan 2" style="width:100%;height:100%;object-fit:cover;object-position:center 8%;display:block;transition:transform 0.55s ease"></div>
       <div class="pcard-accent" style="background:#C0392B;height:2px"></div>
       <div class="pcard-badge badge-new" style="position:absolute;top:0.75rem;left:0.75rem;font-family:var(--ff-mono);font-size:0.75rem;letter-spacing:0.12em;text-transform:uppercase;padding:0.25rem 0.6rem;z-index:2;background:var(--gold);color:var(--white)">New</div>
       <div class="pcard-body">
@@ -2281,7 +2189,7 @@ document.addEventListener('DOMContentLoaded',function(){var n=document.getElemen
     </div>
 
     <div class="pcard" onclick="openProduct('klow80')" style="cursor:pointer;position:relative">
-      <div class="pcard-img"><img loading="lazy" decoding="async" src="/images/klow80.jpg" alt="KLOW80" style="width:100%;height:100%;object-fit:cover;object-position:center 8%;display:block;transition:transform 0.55s ease"></div>
+      <div class="pcard-img"><img width="864" height="1152" loading="lazy" decoding="async" src="/images/klow80.jpg" alt="KLOW80" style="width:100%;height:100%;object-fit:cover;object-position:center 8%;display:block;transition:transform 0.55s ease"></div>
       <div class="pcard-accent" style="background:#B8601A;height:2px"></div>
       <div class="pcard-badge badge-new" style="position:absolute;top:0.75rem;left:0.75rem;font-family:var(--ff-mono);font-size:0.75rem;letter-spacing:0.12em;text-transform:uppercase;padding:0.25rem 0.6rem;z-index:2;background:var(--gold);color:var(--white)">Bundle</div>
       <div class="pcard-body">
@@ -2304,7 +2212,7 @@ document.addEventListener('DOMContentLoaded',function(){var n=document.getElemen
     </div>
 
     <div class="pcard" onclick="openProduct('motsc')" style="cursor:pointer">
-      <div class="pcard-img"><img loading="lazy" decoding="async" src="/images/motsc.jpg" alt="MOTS-c" style="width:100%;height:100%;object-fit:cover;object-position:center 8%;display:block;transition:transform 0.55s ease"></div>
+      <div class="pcard-img"><img width="864" height="1152" loading="lazy" decoding="async" src="/images/motsc.jpg" alt="MOTS-c" style="width:100%;height:100%;object-fit:cover;object-position:center 8%;display:block;transition:transform 0.55s ease"></div>
       <div class="pcard-accent acc-copper"></div>
       <div class="pcard-body">
         <p class="pcard-seq">11 — MP-2405-MOTSC</p>
@@ -2326,7 +2234,7 @@ document.addEventListener('DOMContentLoaded',function(){var n=document.getElemen
     </div>
 
     <div class="pcard" onclick="openProduct('tesamorelin')" style="cursor:pointer">
-      <div class="pcard-img"><img loading="lazy" decoding="async" src="/images/tesamorelin.jpg" alt="Tesamorelin" style="width:100%;height:100%;object-fit:cover;object-position:center 8%;display:block;transition:transform 0.55s ease"></div>
+      <div class="pcard-img"><img width="864" height="1152" loading="lazy" decoding="async" src="/images/tesamorelin.jpg" alt="Tesamorelin" style="width:100%;height:100%;object-fit:cover;object-position:center 8%;display:block;transition:transform 0.55s ease"></div>
       <div class="pcard-accent acc-teal"></div>
       <div class="pcard-body">
         <p class="pcard-seq">12 — MP-2405-TESA</p>
@@ -2348,7 +2256,7 @@ document.addEventListener('DOMContentLoaded',function(){var n=document.getElemen
     </div>
 
     <div class="pcard" onclick="openProduct('semax')" style="cursor:pointer">
-      <div class="pcard-img"><img loading="lazy" decoding="async" src="/images/semax.jpg" alt="Semax" style="width:100%;height:100%;object-fit:cover;object-position:center 8%;display:block;transition:transform 0.55s ease"></div>
+      <div class="pcard-img"><img width="864" height="1152" loading="lazy" decoding="async" src="/images/semax.jpg" alt="Semax" style="width:100%;height:100%;object-fit:cover;object-position:center 8%;display:block;transition:transform 0.55s ease"></div>
       <div class="pcard-accent acc-purple"></div>
       <div class="pcard-body">
         <p class="pcard-seq">13 — MP-2405-SEMAX</p>
@@ -2368,6 +2276,11 @@ document.addEventListener('DOMContentLoaded',function(){var n=document.getElemen
         </div>
       </div>
     </div>
+    <a class="pcard-request" href="#contact">
+      <span class="pr-title">Need a different compound?</span>
+      <span class="pr-body">Tell us what your research needs. We reply within 24 hours.</span>
+      <span class="pr-cta">Request a product →</span>
+    </a>
   </div>
   <p class="product-note">All products for laboratory research use only · Batch numbers &amp; CoA available on request</p>
 </section>
@@ -2382,7 +2295,7 @@ document.addEventListener('DOMContentLoaded',function(){var n=document.getElemen
     </div>
     <div style="position:relative">
       <div class="about-img-frame" style="aspect-ratio:16/9">
-        <img loading="lazy" decoding="async" src="/images/about-detail.jpg" alt="Close-up of Mogpep vials: MT2, BB10, Semax, MOTS-c and Tesamorelin" style="object-position:center center">
+        <img width="900" height="506" loading="lazy" decoding="async" src="/images/about-detail.jpg" alt="Close-up of Mogpep vials: MT2, BB10, Semax, MOTS-c and Tesamorelin" style="object-position:center center">
       </div>
       <div class="about-img-caption">Research Solutions</div>
     </div>
@@ -2435,15 +2348,18 @@ document.addEventListener('DOMContentLoaded',function(){var n=document.getElemen
       <div class="c-detail"><p class="c-label">Bulk &amp; Wholesale</p><p class="c-value">bulk@mogpep.com</p></div>
       <div class="c-detail"><p class="c-label">Response Time</p><p class="c-value">Within 24 hours</p></div>
     </div>
-    <form class="cform" onsubmit="handleSubmit(event)">
+    <form class="cform" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" onsubmit="handleSubmit(event)">
+      <input type="hidden" name="form-name" value="contact">
+      <p hidden><label>Leave this empty <input name="bot-field"></label></p>
       <div class="form-row">
-        <div class="fg"><label class="fl">First Name</label><input type="text" class="fi" placeholder="Dr. Jane" required></div>
-        <div class="fg"><label class="fl">Last Name</label><input type="text" class="fi" placeholder="Smith" required></div>
+        <div class="fg"><label class="fl">First Name</label><input type="text" class="fi" name="first-name" autocomplete="given-name" placeholder="Dr. Jane" required></div>
+        <div class="fg"><label class="fl">Last Name</label><input type="text" class="fi" name="last-name" autocomplete="family-name" placeholder="Smith" required></div>
       </div>
-      <div class="fg"><label class="fl">Email Address</label><input type="email" class="fi" placeholder="researcher@institute.edu" required></div>
-      <div class="fg"><label class="fl">Enquiry Type</label><select class="fi"><option>General Enquiry</option><option>Product Question</option><option>Bulk / Wholesale</option><option>Research Collaboration</option><option>Verify Authenticity</option></select></div>
-      <div class="fg"><label class="fl">Message</label><textarea class="fi" placeholder="Tell us about your research needs…" required></textarea></div>
+      <div class="fg"><label class="fl">Email Address</label><input type="email" class="fi" name="email" autocomplete="email" placeholder="researcher@institute.edu" required></div>
+      <div class="fg"><label class="fl">Enquiry Type</label><select class="fi" name="enquiry-type"><option>General Enquiry</option><option>Product Question</option><option>Bulk / Wholesale</option><option>Research Collaboration</option></select></div>
+      <div class="fg"><label class="fl">Message</label><textarea class="fi" name="message" placeholder="Tell us about your research needs…" required></textarea></div>
       <button type="submit" class="fsub">Send Message →</button>
+      <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
     </form>
   </div>
 </section>
@@ -2452,17 +2368,20 @@ document.addEventListener('DOMContentLoaded',function(){var n=document.getElemen
   <strong style="color:var(--text-mid)">Legal Disclaimer.</strong> Mogpep Research Solutions hereby states that all products listed on this website are supplied exclusively for in-vitro scientific research and laboratory use only. These products are not therapeutic goods and have not been evaluated, registered, or approved by the Therapeutic Goods Administration (TGA) or any other regulatory authority. They are not intended for, and must not be used for, human or veterinary consumption, clinical application, diagnostic procedures, or any purpose outside of a controlled laboratory environment. These products do not constitute drugs, medicinal products, food supplements, or cosmetics. Purchase and use of these products is restricted to persons aged 18 years or older who are qualified researchers acting within the scope of legitimate scientific inquiry. Mogpep Research Solutions accepts no liability for misuse or use inconsistent with these terms. <a href="#" onclick="openLegal();return false" style="color:var(--gold);text-decoration:underline">Read full disclaimer →</a>
 </div>
 
+<div class="f-products">
+  <p class="f-products-title">Research peptides</p>
+  <ul><li><a href="/ghk-cu/">GHK-Cu</a></li><li><a href="/gt1500/">GT1500 Glutathione</a></li><li><a href="/cjc-1295/">CJC-1295</a></li><li><a href="/ipamorelin/">Ipamorelin</a></li><li><a href="/bb10-bpc-157-tb-500/">BB10 (BPC-157 + TB-500)</a></li><li><a href="/retatrutide/">Retatrutide</a></li><li><a href="/melanotan-2-mt2/">Melanotan 2 (MT2)</a></li><li><a href="/klow80/">KLOW80</a></li><li><a href="/mots-c/">MOTS-c</a></li><li><a href="/tesamorelin/">Tesamorelin</a></li><li><a href="/semax/">Semax</a></li></ul>
+</div>
 <footer>
   <div class="f-logo">
-    <img src="/images/logo.png" alt="Mogpep logo" style="width:28px;height:28px;object-fit:contain">
+    <img width="302" height="302" src="/images/logo.png" alt="Mogpep logo" style="width:28px;height:28px;object-fit:contain">
     <span class="f-logo-text">Mogpep</span>
   </div>
   <ul class="f-links">
     <li><a href="#home">Home</a></li><li><a href="#products">Products</a></li>
     <li><a href="#quality">Quality</a></li><li><a href="#contact">Contact</a></li>
-    <li><a href="#" onclick="openFAQ();return false">FAQ</a></li>
-    <li><a href="#" onclick="openFAQ();return false">FAQ</a></li>
-    <li><a href="#">Privacy</a></li><li><a href="#">Terms</a></li>
+    <li><a href="/faq/" onclick="openFAQ();return false">FAQ</a></li>
+    <li><a href="/legal/" onclick="openLegal();return false">Legal</a></li>
   </ul>
   <p class="f-copy">© 2026 Mogpep Research Solutions. All rights reserved.</p>
 </footer>
@@ -2577,6 +2496,10 @@ function renderCart() {
   countEl.style.display = totalQty > 0 ? 'flex' : 'none';
   totalEl.textContent = '$' + fmtPrice(totalPrice);
   footerEl.style.display = cart.length > 0 ? 'block' : 'none';
+  const nudgeEl = document.getElementById('shippingNudge');
+  if (nudgeEl) nudgeEl.textContent = totalQty >= 2
+    ? '✓ Free express shipping unlocked'
+    : 'Add 1 more vial for free express shipping (saves $15)';
   emptyEl.style.display = cart.length === 0 ? 'flex' : 'none';
 
   itemsEl.querySelectorAll('.cart-item').forEach(el => el.remove());
@@ -2675,11 +2598,21 @@ function toggleQF(el){
   document.querySelectorAll('.qf').forEach(f=>{f.classList.remove('open');f.querySelector('.qf-arrow').textContent='+'});
   if(!open){el.classList.add('open');el.querySelector('.qf-arrow').textContent='×'}
 }
-function handleSubmit(e){
+async function handleSubmit(e){
   e.preventDefault();
-  const btn=e.target.querySelector('.fsub');
-  btn.textContent='Message Sent ✓';btn.style.background='#3d6b4f';btn.style.color='#fff';
-  setTimeout(()=>{btn.textContent='Send Message →';btn.style.background='';btn.style.color='';e.target.reset()},3000);
+  const form=e.target, btn=form.querySelector('.fsub'), status=document.getElementById('formStatus');
+  btn.disabled=true; btn.textContent='Sending…'; status.textContent='';
+  try{
+    const res=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(form)).toString()});
+    if(!res.ok) throw new Error('HTTP '+res.status);
+    form.reset(); btn.textContent='Message Sent ✓';
+    status.textContent="Thanks. We'll reply within 24 hours.";
+    setTimeout(()=>{btn.textContent='Send Message →';btn.disabled=false},4000);
+  }catch(err){
+    console.error('Mogpep: contact form failed:',err);
+    btn.textContent='Send Message →'; btn.disabled=false;
+    status.innerHTML='Your message could not be sent. Please email <a href="mailto:research@mogpep.com">research@mogpep.com</a> instead.';
+  }
 }
 const obs=new IntersectionObserver(entries=>{
   entries.forEach(e=>{if(e.isIntersecting){e.target.style.opacity='1';e.target.style.transform='translateY(0)'}});
@@ -2950,12 +2883,6 @@ const PRODUCT_SLUGS = {"ghkcu": "ghk-cu", "gt1500": "gt1500", "cjc1295": "cjc-12
 const PDP_H = window.MOGPEP_PAGE ? 'h1' : 'h2';
 function productUrl(id) { return '/' + PRODUCT_SLUGS[id] + '/'; }
 function goProduct(id) { if (window.MOGPEP_PAGE) { location.href = productUrl(id); } else { openProduct(id); } }
-window.addEventListener('popstate', function () {
-  if (!window.MOGPEP_PAGE && location.pathname === '/') {
-    document.getElementById('pdpOverlay').classList.remove('open');
-    document.body.style.overflow = '';
-  }
-});
 let pdpQty = 1;
 
 function openProduct(id) {
@@ -3099,7 +3026,7 @@ function openProduct(id) {
   overlay.scrollTop = 0;
   document.body.style.overflow = 'hidden';
   // Real product URL so links are shareable and match the static product pages
-  if (!window.MOGPEP_PAGE) history.pushState({ pdp: id }, '', productUrl(id));
+  if (!window.MOGPEP_PAGE && !window.__routing) history.pushState({ pdp: id }, '', productUrl(id));
 }
 
 function closeProduct() {
@@ -3148,14 +3075,16 @@ function closeMobileMenu() {
 
 // ── FAQ ──
 function openFAQ() {
+  if (window.MOGPEP_PAGE && window.MOGPEP_PAGE !== 'faq') { location.href = '/faq/'; return; }
   document.getElementById('faqOverlay').classList.add('open');
   document.body.style.overflow = 'hidden';
-  history.pushState({faq:true}, '', '#faq');
+  if (!window.MOGPEP_PAGE && !window.__routing) history.pushState({faq:true}, '', '/faq/');
 }
 function closeFAQ() {
+  if (window.MOGPEP_PAGE) { location.href = '/'; return; }
   document.getElementById('faqOverlay').classList.remove('open');
   document.body.style.overflow = '';
-  history.pushState(null, '', window.location.pathname);
+  history.pushState(null, '', '/');
 }
 function toggleFAQ(header) {
   const item = header.parentElement;
@@ -3172,18 +3101,21 @@ function toggleFAQ(header) {
 
 // ── LEGAL ──
 function openLegal() {
+  if (window.MOGPEP_PAGE && window.MOGPEP_PAGE !== 'legal') { location.href = '/legal/'; return; }
   document.getElementById('legalOverlay').classList.add('open');
   document.body.style.overflow = 'hidden';
-  history.pushState({legal:true}, '', '#legal');
+  if (!window.MOGPEP_PAGE && !window.__routing) history.pushState({legal:true}, '', '/legal/');
 }
 function closeLegal() {
+  if (window.MOGPEP_PAGE) { location.href = '/'; return; }
   document.getElementById('legalOverlay').classList.remove('open');
   document.body.style.overflow = '';
-  history.pushState(null, '', window.location.pathname);
+  history.pushState(null, '', '/');
 }
 
 // ── AGE GATE ──
 function confirmAge() {
+  try { localStorage.setItem('mogpep_age_confirmed', String(Date.now())); } catch (e) {}
   sessionStorage.setItem('mogpep_age_confirmed', '1');
   document.getElementById('ageGate').classList.remove('show');
   document.body.style.overflow = '';
@@ -3192,18 +3124,39 @@ function declineAge() {
   window.location.href = 'https://www.google.com';
 }
 
-// ── HASH ROUTING ──
-window.addEventListener('popstate', (e) => {
-  if (!e.state) {
-    closeFAQ();
-    closeLegal();
-    closeProduct();
-  }
+// ── ROUTING (back / forward) ──
+window.addEventListener('popstate', () => {
+  if (window.MOGPEP_PAGE) return;
+  ['pdpOverlay', 'faqOverlay', 'legalOverlay'].forEach(id => document.getElementById(id).classList.remove('open'));
+  document.body.style.overflow = '';
+  const path = location.pathname;
+  window.__routing = true;
+  try {
+    if (path === '/faq/') openFAQ();
+    else if (path === '/legal/') openLegal();
+    else {
+      const id = Object.keys(PRODUCT_SLUGS).find(k => productUrl(k) === path);
+      if (id) openProduct(id);
+    }
+  } finally { window.__routing = false; }
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape') return;
+  const open = id => document.getElementById(id)?.classList.contains('open');
+  if (open('cartDrawer')) closeCart();
+  else if (open('mobileMenu')) closeMobileMenu();
+  else if (window.MOGPEP_PAGE) return;
+  else if (open('pdpOverlay')) closeProduct();
+  else if (open('faqOverlay')) closeFAQ();
+  else if (open('legalOverlay')) closeLegal();
 });
 
 window.addEventListener('DOMContentLoaded', () => {
   // Age gate
-  if (!sessionStorage.getItem('mogpep_age_confirmed')) {
+  let ageOk = !!sessionStorage.getItem('mogpep_age_confirmed');
+  try { ageOk = ageOk || (Date.now() - Number(localStorage.getItem('mogpep_age_confirmed') || 0)) < 30 * 864e5; } catch (e) {}
+  if (!ageOk) {
     document.getElementById('ageGate').classList.add('show');
     document.body.style.overflow = 'hidden';
   }
@@ -3223,7 +3176,7 @@ window.addEventListener('DOMContentLoaded', () => {
     <a href="#about" class="mobile-menu-link" onclick="closeMobileMenu()">About <span>→</span></a>
     <a href="#products" class="mobile-menu-link" onclick="closeMobileMenu()">Products <span>→</span></a>
     <a href="#quality" class="mobile-menu-link" onclick="closeMobileMenu()">Quality <span>→</span></a>
-    <a href="#" class="mobile-menu-link" onclick="closeMobileMenu();openFAQ()">Shipping & FAQ <span>→</span></a>
+    <a href="/faq/" class="mobile-menu-link" onclick="closeMobileMenu();openFAQ();return false">Shipping & FAQ <span>→</span></a>
     <a href="#contact" class="mobile-menu-link" onclick="closeMobileMenu()">Contact <span>→</span></a>
   </div>
   <div class="mobile-shipping-info">

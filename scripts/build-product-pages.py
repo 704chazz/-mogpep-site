@@ -1,4 +1,4 @@
-"""Generate a static page per product (e.g. /ghk-cu/index.html) from index.html.
+"""Generate a static page per product (e.g. /ghk-cu/index.html), plus /faq/ and /legal/, from index.html.
 
 Each page reuses the homepage's styles, cart, checkout and age gate, but gets its
 own title, description, canonical URL and Product structured data, and ships the
@@ -126,9 +126,63 @@ for pid, r in rendered.items():
     sitemap_urls.append(url)
     print(f"built /{slug}/")
 
+# --- Standalone FAQ and Legal pages (the homepage shows them as overlays) --------
+import datetime
+import html as _html
+
+
+def _text(fragment):
+    return re.sub(r"\s+", " ", _html.unescape(re.sub(r"<[^>]+>", " ", fragment))).strip()
+
+
+faq_block = src[src.index("<!-- FAQ PAGE -->"):src.index("<!-- AGE GATE -->")]
+faq_items = re.findall(r'<p class="faq-q">(.*?)</p>.*?<div class="faq-a">(.*?)</div>\s*</div>', faq_block, re.S)
+if len(faq_items) < 5:
+    raise SystemExit("FAQ questions not found")
+faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+    {"@type": "Question", "name": _text(q), "acceptedAnswer": {"@type": "Answer", "text": _text(a_)}} for q, a_ in faq_items]}
+
+STATIC_PAGES = [
+    {"key": "faq", "overlay": "faq-overlay", "heading": "faq-hero-title",
+     "title": "Shipping, Payment & Product FAQ | Mogpep Research Peptides Australia",
+     "desc": "Answers on delivery times by state, shipping costs, payment, returns, storage and testing for Mogpep research peptides. Australia-wide express post.",
+     "ld": faq_ld},
+    {"key": "legal", "overlay": "legal-overlay", "heading": "legal-hero-title",
+     "title": "Legal Disclaimer | Mogpep Research Solutions",
+     "desc": "Mogpep legal disclaimer: research use only, TGA and regulatory position, purchaser eligibility, liability and Australian jurisdiction.",
+     "ld": {"@context": "https://schema.org", "@type": "WebPage", "name": "Legal Disclaimer", "url": SITE + "legal/"}},
+]
+for sp in STATIC_PAGES:
+    url = f"{SITE}{sp['key']}/"
+    page = shell.replace("<head>", f'<head>\n<base href="/">\n<script>window.MOGPEP_PAGE = {json.dumps(sp["key"])};</script>', 1)
+    page = re.sub(r"<title>[^<]*</title>", f"<title>{escape(sp['title'])}</title>", page, count=1)
+    page = set_meta(page, r'(<meta name="description" content=")[^"]*(">)', sp["desc"])
+    page = set_meta(page, r'(<link rel="canonical" href=")[^"]*(">)', url)
+    page = set_meta(page, r'(<meta property="og:url" content=")[^"]*(">)', url)
+    page = set_meta(page, r'(<meta property="og:title" content=")[^"]*(">)', sp["title"])
+    page = set_meta(page, r'(<meta property="og:description" content=")[^"]*(">)', sp["desc"])
+    page = set_meta(page, r'(<meta name="twitter:title" content=")[^"]*(">)', sp["title"])
+    page, n = re.subn(r'<script type="application/ld\+json">.*?</script>',
+                      lambda m: '<script type="application/ld+json">\n' + json.dumps(sp["ld"], indent=2, ensure_ascii=False) + "\n</script>",
+                      page, count=1, flags=re.S)
+    cls = f'class="{sp["overlay"]}"'
+    if n != 1 or page.count(cls) != 1:
+        raise SystemExit(f"could not build /{sp['key']}/")
+    page = page.replace(cls, f'class="{sp["overlay"]} open"', 1)
+    page, n = re.subn(rf'<h2 class="{sp["heading"]}"(.*?)</h2>', rf'<h1 class="{sp["heading"]}"\1</h1>', page, count=1, flags=re.S)
+    if n != 1:
+        raise SystemExit(f"heading not found for /{sp['key']}/")
+    page = page.replace("</body>", "<script>document.addEventListener('DOMContentLoaded', function () { document.body.style.overflow = 'hidden'; });</script>\n</body>", 1)
+    os.makedirs(os.path.join(ROOT, sp["key"]), exist_ok=True)
+    with open(os.path.join(ROOT, sp["key"], "index.html"), "w", encoding="utf-8", newline="") as f:
+        f.write(page)
+    sitemap_urls.append(url)
+    print(f"built /{sp['key']}/")
+
+TODAY = datetime.date.today().isoformat()
 with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8", newline="\n") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
     for u in sitemap_urls:
-        f.write(f"  <url>\n    <loc>{u}</loc>\n    <changefreq>weekly</changefreq>\n    <priority>{'1.0' if u == SITE else '0.8'}</priority>\n  </url>\n")
+        f.write(f"  <url>\n    <loc>{u}</loc>\n    <lastmod>{TODAY}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>{'1.0' if u == SITE else '0.8'}</priority>\n  </url>\n")
     f.write("</urlset>\n")
 print(f"sitemap.xml: {len(sitemap_urls)} URLs")
