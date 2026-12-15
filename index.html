@@ -1311,7 +1311,7 @@ html{overflow-x:clip}
                 "url": "https://mogpep.com/gt1500/",
                 "priceCurrency": "AUD",
                 "price": 80,
-                "availability": "https://schema.org/OutOfStock",
+                "availability": "https://schema.org/InStock",
                 "seller": {
                     "@id": "https://mogpep.com/#organization"
                 },
@@ -2114,7 +2114,7 @@ document.addEventListener('DOMContentLoaded',function(){var n=document.getElemen
       </div>
     </div>
 
-    <div class="pcard out-of-stock" onclick="openProduct('gt1500')" style="cursor:pointer">
+    <div class="pcard" onclick="openProduct('gt1500')" style="cursor:pointer">
       <div class="pcard-img"><img width="864" height="1152" loading="lazy" decoding="async" src="/images/gt1500.jpg" srcset="/images/gt1500-480.webp 480w, /images/gt1500-864.webp 864w" sizes="(max-width:900px) 50vw, 25vw" alt="GT1500" style="width:100%;height:100%;object-fit:cover;object-position:center 8%;display:block;transition:transform 0.55s ease"></div>
       <div class="pcard-accent acc-black"></div>
       <div class="pcard-body">
@@ -2128,10 +2128,10 @@ document.addEventListener('DOMContentLoaded',function(){var n=document.getElemen
           <span class="pcard-spec-k">Purity</span><span class="pcard-spec-v">≥99%</span>
           <span class="pcard-spec-k">Batch</span><span class="pcard-spec-v">MP-2405-GT1500</span>
         </div>
-        <div class="stock-badge stock-out"><span class="stock-dot"></span>Out of Stock</div>
+        <div class="stock-badge stock-in"><span class="stock-dot"></span>In Stock — 20 units</div>
         <div class="pcard-footer">
           <span class="pcard-price">$80</span>
-          <button class="pcard-btn" onclick="event.stopPropagation()" data-item-id="gt1500" disabled aria-disabled="true">Out of Stock</button>
+          <button class="pcard-btn" aria-label="Add GT1500 to cart" onclick="event.stopPropagation();addToCart('gt1500')" data-item-id="gt1500">Add to Cart</button>
         </div>
       </div>
     </div>
@@ -2983,7 +2983,7 @@ const PRODUCTS = [
 
 const STOCK = {
   ghkcu:       { status: 'low', qty: 8  },
-  gt1500:      { status: 'out', qty: 0  },
+  gt1500:      { status: 'in',  qty: 20 },
   cjc1295:     { status: 'in',  qty: 19 },
   ipamorelin:  { status: 'in',  qty: 22 },
   retatrutide: { status: 'low', qty: 5  },

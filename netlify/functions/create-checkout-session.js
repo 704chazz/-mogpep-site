@@ -26,7 +26,7 @@ const PRODUCTS = {
 };
 
 // Products that can't be bought right now. Keep in sync with STOCK in index.html.
-const OUT_OF_STOCK = new Set(['gt1500']);
+const OUT_OF_STOCK = new Set([]);
 
 const JSON_HEADERS = { 'Content-Type': 'application/json' };
 
